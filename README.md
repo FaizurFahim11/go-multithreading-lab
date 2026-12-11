@@ -11,7 +11,7 @@ go run bank.go race        # Part 2 – goroutines WITHOUT mutex (Screenshot #1)
 go run bank.go channel     # Part 3 – channel / double-entry processor (Screenshot #3)
 go run bank.go mutex       # Part 4 – goroutines WITH mutex + WaitGroup (Screenshot #2)
 go run bank.go bonus       # Part 5 – deposit() + Online Purchase, with vs without mutex
-go run -race bank.go race  # Go race detector reports "WARNING: DATA RACE"
+go run -race bank.go race  # race detector (on Windows this needs gcc / CGO_ENABLED=1)
 go run bank.go             # run every part in order
 ```
 
@@ -38,11 +38,6 @@ Starting balance is 2000. Phone Transfer withdraws 700 and ATM Withdrawal withdr
 `go run bank.go bonus`: the balance is wrong without the mutex and 2100 with it.
 
 ![Bonus](screenshots/screenshot4_bonus.png)
-
-### Bonus – Go race detector
-`go run -race bank.go race`
-
-![Race detector](screenshots/screenshot5_race_detector.png)
 
 ### Part 1 – Basic sequential functions
 `go run bank.go basic`
